@@ -4,8 +4,9 @@ __pycache__/
 .venv/
 venv/
 
-# Secrets
+# Secrets & machine-specific settings
 .env
+*.local
 
 # Uploaded images (keep the folder, not the files)
 backend/uploads/*

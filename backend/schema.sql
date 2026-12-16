@@ -2,6 +2,7 @@
 -- Run with:  python init_db.py
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS password_resets;
 DROP TABLE IF EXISTS messages;
 DROP TABLE IF EXISTS items;
 DROP TABLE IF EXISTS locations;
@@ -61,6 +62,18 @@ CREATE TABLE messages (
     FOREIGN KEY (item_id)     REFERENCES items(id) ON DELETE CASCADE,
     FOREIGN KEY (sender_id)   REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- One row per "forgot password" request. The 6-digit code is stored hashed.
+CREATE TABLE IF NOT EXISTS password_resets (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    user_id    INT NOT NULL,
+    code_hash  VARCHAR(255) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    attempts   INT NOT NULL DEFAULT 0,
+    used       BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Lookup data

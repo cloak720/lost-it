@@ -12,6 +12,7 @@ import Messages from "./pages/Messages.jsx";
 import Admin from "./pages/Admin.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
 
 function RequireLogin({ children, admin = false }) {
   const { user, loading } = useAuth();
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/admin" element={<RequireLogin admin><Admin /></RequireLogin>} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot" element={<ForgotPassword />} />
           <Route path="*" element={<div className="empty"><span>🗺️</span>This page got lost too. <Link to="/found">Check the Found Room?</Link></div>} />
         </Routes>
       </main>

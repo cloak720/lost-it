@@ -21,6 +21,7 @@ Click the button to run the **whole app** (Flask + MySQL + React) in your browse
 | Feature | What it does |
 |---|---|
 | 🔐 Accounts & roles | Sign up / log in, passwords hashed with Werkzeug, JWT tokens, two roles: **user** and **admin** |
+| 🔑 Forgot password | A 6-digit code is emailed (stored hashed, expires in 15 min, 5 tries, 1 email a minute), then you set a new password and are logged in |
 | 📦 Found Room | Category boxes built from 6 CSS faces; flaps animate open; a catalogue per box with search and filters |
 | 📜 Wanted Board | Parchment bounty posters with photo, last-seen place, date and reward |
 | 📝 Report form | Live preview of your poster or claim tag as you type, plus optional photo upload |
@@ -150,6 +151,7 @@ lost-it/
 │   ├── config.py            Settings loaded from .env
 │   ├── db.py                MySQL connection + query helpers
 │   ├── auth_utils.py        @user_required / @admin_required decorators
+│   ├── mailer.py            Sends emails (or prints them in dev mode)
 │   ├── schema.sql           Tables + categories/locations
 │   ├── init_db.py           Creates the database from schema.sql
 │   ├── seed.py              Demo students, items, messages + the admin from .env
@@ -184,6 +186,14 @@ lost-it/
 ```
 
 ---
+
+## 📧 Forgot-password emails
+
+Out of the box Lost-It runs in **dev mode**: the reset email (with its 6-digit code) is printed in the **backend terminal** instead of being sent. That works for demos.
+
+To send real emails, fill in the `SMTP_*` settings in `backend/.env` (see `.env.example`). With Gmail, turn on 2-Step Verification, create an **App Password** at https://myaccount.google.com/apppasswords, and use that, not your normal Gmail password. Restart the backend after editing `.env`.
+
+**Port 5000 already taken?** Put `PORT=5050` in `backend/.env` and `API_PORT=5050` in `frontend/.env.local`.
 
 ## ☁️ Run it in GitHub Codespaces (no install)
 
@@ -253,6 +263,8 @@ To make any other account an admin: `python make_admin.py someone@campus.edu`
 | POST | `/api/auth/register` | public | Create account → token |
 | POST | `/api/auth/login` | public | Log in → token (blocked users refused) |
 | GET | `/api/auth/me` | user | Current user |
+| POST | `/api/auth/forgot` | public | Email a 6-digit reset code `{email}` |
+| POST | `/api/auth/reset` | public | `{email, code, password}` → new password + token |
 | GET | `/api/items?type=&category=&location=&q=&status=` | public | Browse / search items |
 | POST | `/api/items` | user | Report item (multipart, optional `image`, `reward`) |
 | GET | `/api/items/mine` | user | My items |

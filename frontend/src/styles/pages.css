@@ -157,6 +157,16 @@
 .pass-foot { text-align: center; font-size: 0.9rem; color: var(--text-2); }
 .pass-foot a { font-weight: 700; }
 .pass-demo { align-self: center; font-size: 0.8rem; }
+.pass-forgot { align-self: flex-end; margin-top: -8px; font-size: 0.85rem; font-weight: 600; }
+.pass-text { text-align: center; color: var(--text-2); }
+.pass-note {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--brand) 22%, transparent);
+  border-radius: var(--r-sm);
+}
+.code-input { font: 700 1.6rem var(--font-label); letter-spacing: 0.5em; text-align: center; }
 .pass-barcode {
   height: 44px;
   margin: var(--s3) var(--s5) var(--s5);

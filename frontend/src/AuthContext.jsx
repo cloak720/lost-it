@@ -31,13 +31,19 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   }
 
+  // Used after a password reset: the server sends back a fresh login token.
+  function acceptSession(data) {
+    setToken(data.token);
+    setUser(data.user);
+  }
+
   function logout() {
     setToken(null);
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, acceptSession }}>
       {children}
     </AuthContext.Provider>
   );

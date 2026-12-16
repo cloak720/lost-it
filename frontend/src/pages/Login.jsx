@@ -37,6 +37,7 @@ export default function Login() {
           <label>Password
             <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
+          <Link to="/forgot" className="pass-forgot">Forgot password?</Link>
           {error && <p className="error">{error}</p>}
           <button className="btn btn-block">Swipe in →</button>
           <button type="button" className="btn btn-outline btn-xs pass-demo"

@@ -45,4 +45,5 @@ def create_app():
 
 
 if __name__ == "__main__":
-    create_app().run(debug=True, port=5000)
+    # PORT can be set in backend/.env if 5000 is already taken by another program
+    create_app().run(debug=True, port=int(os.getenv("PORT", "5000")))
